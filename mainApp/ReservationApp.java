@@ -9,9 +9,23 @@ public class ReservationApp {
 
         System.out.println("Enter Name: ");
         String inputGuestName = scan.nextLine();
+        int choice;
+        do{ 
+            choice = scan.nextInt();
+            switch(choice){
+            case 1: viewRooms(inputGuestName);
+            break;
+            case 2: System.out.println("Unavailable");
+            break;
+            case 0: System.out.println("Exiting");
+            break;
+            default: System.out.println("Invalid please try again");
+            break;
+        }
 
-        viewRooms(inputGuestName);
-
+        }while(choice != 0);
+        
+        
     }
 
     //viewRooms Method
