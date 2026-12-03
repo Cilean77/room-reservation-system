@@ -16,5 +16,18 @@ public abstract class Room {
         this.guestName = guestName;
     
     }
+
     public abstract void computeCost(int nights);
+
+    public void displayInfo(){
+        String displayRoomInfo = String.format("""
+            Room Number : %d
+            Room Type: %s
+            Capacity: %s
+            Rate per Night: %f
+            Status: %s
+            """, roomNumber, roomType, capacity, ratePerNight, status
+        );
+        System.out.println(displayRoomInfo);
+    }
 }
