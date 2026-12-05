@@ -6,7 +6,7 @@ public class StandardRoom extends Room{
     }
     @Override 
     public void computeCost(int nights) {
-        Double TotalCost = nights * ratePerNight;
+        Double TotalCost = nights * getRatePerNight();
     }
     
     

@@ -1,11 +1,11 @@
 package roomClasses;
 public abstract class Room {
-    int roomNumber;
-    String roomType;
-    int capacity;
-    double ratePerNight;
-    String status;
-    String guestName;
+    private int roomNumber;
+    private String roomType;
+    private int capacity;
+    private double ratePerNight;
+    private String status;
+    private String guestName;
 
     public Room(int roomNumber, String roomType, int capacity, double ratePerNight, String status, String guestName) {
         this.roomNumber = roomNumber;
@@ -14,11 +14,11 @@ public abstract class Room {
         this.ratePerNight = ratePerNight;
         this.status = status;
         this.guestName = guestName;
-    
     }
 
     public abstract void computeCost(int nights);
 
+    //Methods
     public void displayInfo(){
         String displayRoomInfo = String.format("""
             Room Number : %d
@@ -30,4 +30,13 @@ public abstract class Room {
         );
         System.out.println(displayRoomInfo);
     }
+
+    //Setters & Getters
+    public double getRatePerNight(){
+        return ratePerNight;
+    }
+    public String getGuestName(){
+        return guestName;
+    }
+    
 }
