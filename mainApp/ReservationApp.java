@@ -51,22 +51,22 @@ public class ReservationApp {
 
         System.out.println("Enter Room Number: "); //Enter Room Number
         int iRoomNumber = scan.nextInt();
-        scan.nextLine(); //bufferfix
+        scan.nextLine();
 
         Room roomChoice = null; //selection
 
         for(Room roomClass : rooms){
-            if(roomClass.getRoomNumber() == iRoomNumber){
+            if(iRoomNumber == roomClass.getRoomNumber()){
                 roomChoice = roomClass;
                 break;
             }
         }
 
-        //Checks if room exist
+       /*  //Checks if room exist
         if(roomChoice == null){
             System.out.println("Room not found!");
             return;
-        }
+        } */
 
         // Check if room is vacant
         if(!roomChoice.getStatus().equalsIgnoreCase("Vacant")){
@@ -77,7 +77,6 @@ public class ReservationApp {
         System.out.println("Enter Guest Name: ");  //Enter Guest Name
         String iGuestName = scan.nextLine(); 
         
-
         System.out.println("Enter Number of Guests: ");  //Enter Number of Guests
         int iGuestCapacity = scan.nextInt();
         scan.nextLine();
@@ -91,7 +90,7 @@ public class ReservationApp {
         System.out.println("Enter Number of Night: ");  //Enter number of Nights Stay
         int iNights = scan.nextInt();
 
-        //resrve room
+        //reserve room
         roomChoice.setGuestName(iGuestName);
 
 
