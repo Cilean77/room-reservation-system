@@ -32,8 +32,40 @@ public abstract class Room {
     }
 
     //Setters & Getters
+    public void setRoomNumber(int roomNumber){
+        this.roomNumber = roomNumber;
+    }
+    public void getRoomType(String roomType){
+        this.roomType = roomType;
+    }
+    public void setCapacity(int capacity){
+        this.capacity = capacity;
+    }
+    public void setratePerNightr(double ratePerNight){
+        this.ratePerNight = ratePerNight;
+    }
+    public void setStatus(String status){
+        this.status = status;
+    }
+    public void setGuestName(String guestName){
+        this.guestName = guestName;
+    }
+
+    //------------------------------//
+    public int getRoomNumber(){
+        return roomNumber;
+    }
+    public String getRoomType(){
+        return roomType;
+    }
+    public int getCapacity(){
+        return capacity;
+    }
     public double getRatePerNight(){
         return ratePerNight;
+    }
+    public String getStatus(){
+        return status;
     }
     public String getGuestName(){
         return guestName;
