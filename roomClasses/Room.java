@@ -6,17 +6,19 @@ public abstract class Room implements Reservable{
     private double ratePerNight;
     private String status;
     private String guestName;
+    private int addFee;
 
-    public Room(int roomNumber, String roomType, int capacity, double ratePerNight, String status, String guestName) {
+    public Room(int roomNumber, String roomType, int capacity, double ratePerNight, String status, String guestName, int addFee) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.capacity = capacity;
         this.ratePerNight = ratePerNight;
         this.status = status;
         this.guestName = guestName;
+        this.addFee = addFee;
     }
 
-    public abstract void computeCost(int nights);
+    public abstract double computeCost(double nights);
 
     //Methods
     public void displayInfo(){
@@ -77,6 +79,9 @@ public abstract class Room implements Reservable{
     }
     public String getGuestName(){
         return guestName;
+    }
+    public int getAddFee(){
+        return addFee;
     }
     
 }

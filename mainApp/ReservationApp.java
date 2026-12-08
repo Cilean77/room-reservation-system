@@ -6,12 +6,12 @@ public class ReservationApp {
 
     public static Room[] rooms =
         {
-            new StandardRoom(100, "Standard", 2, 1000, "Vacant", null),
-            new StandardRoom(101, "Standard", 2, 1000, "Vacant", null),
-            new StandardRoom(102, "Standard", 4, 1000, "Vacant", null),
-            new DeluxeRoom(200, "Deluxe", 2, 1000, "Vacant", null),
-            new DeluxeRoom(201, "Deluxe", 2, 1000, "Vacant", null),
-            new DeluxeRoom(202, "Deluxe", 4, 1000, "Vacant", null)
+            new StandardRoom(100, "Standard", 2, 1000, "Vacant", null, 0),
+            new StandardRoom(101, "Standard", 2, 1000, "Vacant", null, 0),
+            new StandardRoom(102, "Standard", 4, 1000, "Vacant", null, 0),
+            new DeluxeRoom(200, "Deluxe", 2, 2000, "Vacant", null, 100),
+            new DeluxeRoom(201, "Deluxe", 2, 2000, "Vacant", null, 100),
+            new DeluxeRoom(202, "Deluxe", 4, 2000, "Vacant", null, 100)
         };
     
 
@@ -46,8 +46,8 @@ public class ReservationApp {
 
     //chooseRoom Method
     public static void chooseRoom(Scanner scan){
-        //Enter Room Number
-        System.out.println("Enter Room Number: "); 
+        
+        System.out.println("Enter Room Number: ");              //Enter Room Number          
         int iRoomNumber = scan.nextInt();
         scan.nextLine();
 
@@ -71,14 +71,15 @@ public class ReservationApp {
             System.out.println("Room is already reserved!");
             return;
         }
-        //Enter Guest Name
-        System.out.println("Enter Guest Name: ");  
+        
+        System.out.println("Enter Guest Name: ");               //Enter Guest Name            
         String iGuestName = scan.nextLine(); 
-        //Enter Number of Guests
-        System.out.println("Enter Number of Guests: ");  
+        
+        System.out.println("Enter Number of Guests: ");         //Enter Number of Guests 
         int iGuestCapacity = scan.nextInt();
         scan.nextLine();
 
+        //checks the guest capacity
         if(iGuestCapacity < 1){
             System.out.println("Number of guest must be atleast 1");
             return;
@@ -86,16 +87,36 @@ public class ReservationApp {
             System.out.println("Number of guest does not meet room capacity");
             return;
         }
-        //Enter number of Nights Stay
-        System.out.println("Enter Number of Night: ");  
+        
+        System.out.println("Enter Number of Night: ");          //Enter number of Nights Stay
         int iNights = scan.nextInt();
 
         //reserve room
         roomChoice.setGuestName(iGuestName);
+        Reservable reservableRoom = roomChoice;
+        reservableRoom.reserve();
 
-
+        double mTotalCost = roomChoice.computeCost((double)iNights);
+        
+        String summary = String.format
+        ("""
+            Room is now RESERVED to %s
+            Guest Name : %s
+            Room Number: %d
+            Room Type: %s
+            Number of Nights: %d
+            Rate per Night: %f
+            Extra Fees: %d
+            Total Cost: %s
+            """, iGuestName, iGuestName, iRoomNumber, roomChoice.getRoomType(), iNights, roomChoice.getRatePerNight(), roomChoice.getAddFee(), mTotalCost
+        );
+        System.out.println(summary);
 
     }
 
 
 }
+
+
+
+// The summary shows the guest, room, type, nights, rate, extras and total.
