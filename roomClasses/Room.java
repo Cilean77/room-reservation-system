@@ -1,5 +1,5 @@
 package roomClasses;
-public abstract class Room {
+public abstract class Room implements Reservable{
     private int roomNumber;
     private String roomType;
     private int capacity;
@@ -29,6 +29,14 @@ public abstract class Room {
             """, roomNumber, roomType, capacity, ratePerNight, status
         );
         System.out.println(displayRoomInfo);
+    }
+
+    @Override public void reserve(){
+        status = "Reserved";
+    }
+
+    @Override public void checkout(){
+        status = "Vacant";
     }
 
     //Setters & Getters

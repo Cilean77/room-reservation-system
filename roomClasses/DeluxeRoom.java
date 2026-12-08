@@ -1,6 +1,6 @@
 package roomClasses;
 
-public class DeluxeRoom extends Room implements{
+public class DeluxeRoom extends Room{
     public DeluxeRoom(int roomNumber, String roomType, int capacity, double ratePerNight, String status, String guestName) {
         super(roomNumber, roomType, capacity, ratePerNight, status, guestName);
     }

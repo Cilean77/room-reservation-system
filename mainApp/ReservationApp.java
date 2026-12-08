@@ -18,29 +18,27 @@ public class ReservationApp {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
-        System.out.println("Enter choice: ");
         int choice;
         do{ 
+            System.out.println("Enter choice: ");
             choice = scan.nextInt();
+
             switch(choice){
             case 1: viewRooms();
-            break;
+                    break;
             case 2: chooseRoom(scan);
-            break;
+                    break;
             case 0: System.out.println("Exiting");
-            break;
+                    break;
             default: System.out.println("Invalid please try again");
-            break;
+                    break;
         }
-
         }while(choice != 0);
-        
-        
+
     }
 
     //viewRooms Method
     public static void viewRooms(){
-
         for(Room roomClass : rooms){
             roomClass.displayInfo();
         }
@@ -48,46 +46,48 @@ public class ReservationApp {
 
     //chooseRoom Method
     public static void chooseRoom(Scanner scan){
-
-        System.out.println("Enter Room Number: "); //Enter Room Number
+        //Enter Room Number
+        System.out.println("Enter Room Number: "); 
         int iRoomNumber = scan.nextInt();
         scan.nextLine();
 
-        Room roomChoice = null; //selection
+        Room roomChoice = null;
 
+        //stores the room 
         for(Room roomClass : rooms){
             if(iRoomNumber == roomClass.getRoomNumber()){
                 roomChoice = roomClass;
-                break;
             }
         }
-
-       /*  //Checks if room exist
+        
+         //Checks if room exist
         if(roomChoice == null){
             System.out.println("Room not found!");
             return;
-        } */
+        }
 
         // Check if room is vacant
         if(!roomChoice.getStatus().equalsIgnoreCase("Vacant")){
             System.out.println("Room is already reserved!");
             return;
         }
-
-        System.out.println("Enter Guest Name: ");  //Enter Guest Name
+        //Enter Guest Name
+        System.out.println("Enter Guest Name: ");  
         String iGuestName = scan.nextLine(); 
-        
-        System.out.println("Enter Number of Guests: ");  //Enter Number of Guests
+        //Enter Number of Guests
+        System.out.println("Enter Number of Guests: ");  
         int iGuestCapacity = scan.nextInt();
         scan.nextLine();
 
         if(iGuestCapacity < 1){
             System.out.println("Number of guest must be atleast 1");
+            return;
         }else if(iGuestCapacity > roomChoice.getCapacity()){
             System.out.println("Number of guest does not meet room capacity");
+            return;
         }
-
-        System.out.println("Enter Number of Night: ");  //Enter number of Nights Stay
+        //Enter number of Nights Stay
+        System.out.println("Enter Number of Night: ");  
         int iNights = scan.nextInt();
 
         //reserve room
