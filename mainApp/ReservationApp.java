@@ -19,7 +19,7 @@ public class ReservationApp {
         Scanner scan = new Scanner(System.in);
         int choice;
 
-        do {
+        do{
             greet();
             System.out.println("Enter choice: ");
 
@@ -62,10 +62,10 @@ public class ReservationApp {
     public static void chooseRoom(Scanner scan) {
 
         Room roomChoice = null;
-        scan.nextLine();
+        scan.nextLine(); //buffer fix
 
         //Enter Room number
-        while (roomChoice == null) {
+        while(roomChoice == null) {
             System.out.println("Enter Room Number: ");
 
             try {
