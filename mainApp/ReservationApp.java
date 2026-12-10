@@ -1,5 +1,6 @@
 
 package mainApp;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 import roomClasses.*;
 
@@ -21,26 +22,27 @@ public class ReservationApp {
         do {
             greet();
             System.out.println("Enter choice: ");
-            choice = scan.nextInt();
 
-            switch (choice) {
-                case 1:
-                    viewRooms();
-                    break;
-                case 2:
-                    chooseRoom(scan);
-                    break;
-                case 0:
-                    System.out.println("Come Again!");
-                    break;
-                default:
-                    System.out.println("Invalid please try again");
-                    break;
-            }
+            try {
+                choice = scan.nextInt();
 
-        } while (choice != 0);
+                switch (choice) {
+                    case 1:viewRooms();
+                            break;
+                    case 2:chooseRoom(scan);
+                            break;
+                    case 0:System.out.println("Come Again!");
+                            break;
+                    default:System.out.println("Invalid choice! Please select from the menu.");
+                            break;
+                }
+            } catch(InputMismatchException e){
+                    System.out.println("Invalid input! Please enter numbers only");
+                    scan.nextLine(); //buffer fix
+                    choice = -1; //so program wont exit
+                }
+        } while(choice != 0);
 
-        scan.close();
     }
 
     //viewRooms Method
@@ -50,9 +52,9 @@ public class ReservationApp {
             Room No.||  Room Type   ||  Capacity   ||    Rate     ||   Status
             ======================================================================
             """);
+
         for (Room roomClass : rooms) {
             roomClass.displayInfo();
-        
         }
     }
 
@@ -86,7 +88,7 @@ public class ReservationApp {
                 }
 
             }catch(NumberFormatException e) {
-                System.out.println("Invalid input! Please enter numbers only.");
+                System.out.println("Invalid input! Please enter numbers only");
             }
         }
 
@@ -98,7 +100,7 @@ public class ReservationApp {
             iGuestName = scan.nextLine();
 
             if (iGuestName.trim().isEmpty()) {
-                System.out.println("Guest name cannot be empty!");
+                System.out.println("Guest name can't be empty!");
             }
         }
 
@@ -113,7 +115,7 @@ public class ReservationApp {
             try {
                 iGuestCapacity = Integer.parseInt(inputGuests);
                 if (iGuestCapacity < 1) {
-                    System.out.println("Number of guests must be at least 1.");
+                    System.out.println("Number of guests must be atleast 1.");
                 } else if (iGuestCapacity > roomChoice.getCapacity()) {
                     System.out.println("Number of guests exceeds room capacity.");
                 }
@@ -140,7 +142,7 @@ public class ReservationApp {
                 }
 
             }catch (NumberFormatException e){
-                System.out.println("Invalid input! Please enter numbers only.");
+                System.out.println("Invalid input! Please enter numbers only");
                 iNights = 0;
             }
         }
@@ -155,9 +157,9 @@ public class ReservationApp {
 
         String summary = String.format(
             """
-            ---------------------------
+            ---------------------------------
             Room is now RESERVED to %s !
-            ---------------------------
+            ---------------------------------
             Guest Name : %s
             Room Number: %d
             Room Type: %s
@@ -165,7 +167,7 @@ public class ReservationApp {
             Rate per Night: %.2f
             Extra Fees: %d
             Total Cost: %s
-            ____________________________
+            _________________________________
             """,
             iGuestName, iGuestName, roomChoice.getRoomNumber(), roomChoice.getRoomType(), iNights,roomChoice.getRatePerNight(), roomChoice.getAddFee(),mTotalCost
         );
