@@ -47,89 +47,49 @@ public class ReservationApp {
     //chooseRoom Method
     public static void chooseRoom(Scanner scan){
         
-       Room roomChoice = null;
+        System.out.println("Enter Room Number: ");              //Enter Room Number          
+        int iRoomNumber = scan.nextInt();
+        scan.nextLine();
 
-    scan.nextLine(); // Clear leftover newline
+        Room roomChoice = null;
 
-    // ROOM NUMBER INPUT
-int iRoomNumber = 0;
-
-while(roomChoice == null){
-
-    System.out.println("Enter Room Number: ");
-
-    try {
-        iRoomNumber = Integer.parseInt(scan.nextLine());
-
+        //stores the room 
         for(Room roomClass : rooms){
             if(iRoomNumber == roomClass.getRoomNumber()){
                 roomChoice = roomClass;
             }
         }
-
+        
+         //Checks if room exist
         if(roomChoice == null){
-            System.out.println("Room not found! Please try again.");
+            System.out.println("Room not found!");
+            return;
         }
 
-    } catch(NumberFormatException e){
-        System.out.println("Invalid input! Please enter numbers only.");
-    }
-}
-        // GUEST NAME INPUT
-    String iGuestName = "";
-
-    while(iGuestName.trim().isEmpty()){
-        System.out.println("Enter Guest Name: ");
-        iGuestName = scan.nextLine();
-
-        if(iGuestName.trim().isEmpty()){
-            System.out.println("Guest name cannot be empty!");
+        // Check if room is vacant
+        if(!roomChoice.getStatus().equalsIgnoreCase("Vacant")){
+            System.out.println("Room is already reserved!");
+            return;
         }
-    }
+        
+        System.out.println("Enter Guest Name: ");               //Enter Guest Name            
+        String iGuestName = scan.nextLine(); 
+        
+        System.out.println("Enter Number of Guests: ");         //Enter Number of Guests 
+        int iGuestCapacity = scan.nextInt();
+        scan.nextLine();
 
-    // NUMBER OF GUESTS INPUT
-    int iGuestCapacity = 0;
-
-    while(iGuestCapacity < 1 || iGuestCapacity > roomChoice.getCapacity()){
-
-        System.out.println("Enter Number of Guests: ");
-        String inputGuests = scan.nextLine();
-
-        try {
-            iGuestCapacity = Integer.parseInt(inputGuests);
-
-            if(iGuestCapacity < 1){
-                System.out.println("Number of guests must be at least 1.");
-            } else if(iGuestCapacity > roomChoice.getCapacity()){
-                System.out.println("Number of guests exceeds room capacity.");
-            }
-
-        } catch(NumberFormatException e){
-            System.out.println("Invalid input! Please enter numbers only.");
-            iGuestCapacity = 0;
+        //checks the guest capacity
+        if(iGuestCapacity < 1){
+            System.out.println("Number of guest must be atleast 1");
+            return;
+        }else if(iGuestCapacity > roomChoice.getCapacity()){
+            System.out.println("Number of guest does not meet room capacity");
+            return;
         }
-    }
-
-        // NUMBER OF NIGHTS INPUT
-    int iNights = 0;
-
-    while(iNights < 1){
-
-        System.out.println("Enter Number of Nights: ");
-        String inputNights = scan.nextLine();
-
-        try {
-            iNights = Integer.parseInt(inputNights);
-
-            if(iNights < 1){
-                System.out.println("Number of nights must be at least 1.");
-            }
-
-        } catch(NumberFormatException e){
-            System.out.println("Invalid input! Please enter numbers only.");
-            iNights = 0;
-        }
-    }
+        
+        System.out.println("Enter Number of Night: ");          //Enter number of Nights Stay
+        int iNights = scan.nextInt();
 
         //reserve room
         roomChoice.setGuestName(iGuestName);
@@ -157,3 +117,6 @@ while(roomChoice == null){
 
 }
 
+
+
+// The summary shows the guest, room, type, nights, rate, extras and total.
