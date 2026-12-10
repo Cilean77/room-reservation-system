@@ -22,15 +22,13 @@ public abstract class Room implements Reservable{
 
     //Methods
     public void displayInfo(){
-        String displayRoomInfo = String.format("""
-            Room Number : %d
-            Room Type: %s
-            Capacity: %s
-            Rate per Night: %f
-            Status: %s
-            """, roomNumber, roomType, capacity, ratePerNight, status
+        System.out.printf("%-11d %-15s %-15d %-12.2f %-12s%n",
+            roomNumber,
+            roomType,
+            capacity,
+            ratePerNight,
+            status
         );
-        System.out.println(displayRoomInfo);
     }
 
     @Override public void reserve(){
