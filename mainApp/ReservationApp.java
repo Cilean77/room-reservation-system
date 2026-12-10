@@ -18,9 +18,17 @@ public class ReservationApp {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
+        System.out.println("================================");
+        System.out.println("WELCOME TO OUR HOTEL!");
+        System.out.println("================================");
+
         int choice;
 
         do {
+            System.out.println("\n=============== OPTION MENU ===============");
+            System.out.println("[1] View Rooms");
+            System.out.println("[2] Reserve Room");
+            System.out.println("[0] Exit");
             System.out.println("Enter choice: ");
             choice = scan.nextInt();
 
